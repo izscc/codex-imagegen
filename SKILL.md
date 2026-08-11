@@ -11,15 +11,6 @@ description: 调用本机 Codex CLI 的 OAuth 登录态与内置 image_gen 工�
 
 用户要求生成、编辑、合成图片（如「画一张…」「生成图标/插画…」「把这张图改成…」），且本机装有 Codex CLI。
 
-## 前置检查（每次使用前快速验证）
-
-```bash
-command -v codex          # 必须存在
-codex login status        # 必须显示已登录（如 "Logged in using ChatGPT"）
-```
-
-系统 imagegen skill 应存在于 `~/.codex/skills/.system/imagegen`。
-
 ## 核心命令（唯一受支持的执行方式）
 
 ```bash
@@ -37,6 +28,8 @@ env -u OPENAI_API_KEY codex exec --ignore-user-config -C "<工作目录绝对路
 - 生图通常 1–5 分钟：用后台任务（`run_in_background=true`）启动，再轮询输出文件，不要前台阻塞。
 
 ## 执行步骤
+
+无需预检，直接按下面步骤调用；如果失败，参考文末「常见失败与处理」定位原因。
 
 ### 1. 确定输出路径
 
@@ -92,6 +85,7 @@ Requirements:
 | `codex: command not found` | 提示用户安装并登录 Codex CLI（`npm i -g @openai/codex` + `codex login`） |
 | 未登录 | 提示用户 `codex login`，不要在对话里粘贴 token |
 | 超时/仍在运行 | 继续轮询，不要重复提交同一次生成请求 |
+| `image_gen` 工具不可用 / 提示缺少 imagegen skill | 升级 Codex CLI 到最新版（`npm i -g @openai/codex`）后重试 |
 
 ## 限制
 
